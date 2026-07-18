@@ -1,0 +1,69 @@
+name: Bug report
+description: Something isn't working as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a bug. Please fill in the details below so we can reproduce it.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+      placeholder: When I run `explore` with ..., I get ... but expected ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps. Include the query spec and/or the relevant semantic.yaml if applicable.
+      placeholder: |
+        1. semantic.yaml contains ...
+        2. Call `explore` with { "model": "...", "measures": ["..."] }
+        3. See error ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: adapter
+    attributes:
+      label: Data source adapter
+      options:
+        - DuckDB / CSV / Parquet
+        - Postgres
+        - Not applicable
+    validations:
+      required: true
+
+  - type: input
+    id: host
+    attributes:
+      label: MCP host
+      description: Which agent/host were you using? (Claude Code, Claude Desktop, ChatGPT, custom client, none)
+      placeholder: Claude Desktop
+    validations:
+      required: false
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Output of `node -v`, your OS, and the Vela version/commit.
+      placeholder: |
+        node: v24.x
+        OS: macOS 15
+        vela-mcp: v0.1.0 (commit abc1234)
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant server stderr and/or audit log lines. Redact any secrets.
+      render: shell
+    validations:
+      required: false

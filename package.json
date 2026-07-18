@@ -16,8 +16,11 @@
     "build:ui": "node scripts/build-ui.mjs",
     "start": "npm run build:ui && tsx src/server.ts",
     "dev": "tsx watch src/server.ts",
-    "smoke": "npm run build:ui && tsx scripts/smoke.ts",
-    "typecheck": "tsc --noEmit"
+    "smoke": "tsx scripts/smoke.ts",
+    "test:mcp": "tsx scripts/mcp-check.ts",
+    "test": "npm run build:ui && npm run smoke && npm run test:mcp",
+    "typecheck": "tsc --noEmit",
+    "ci": "npm run typecheck && npm run test"
   },
   "keywords": [
     "mcp",
