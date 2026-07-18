@@ -1,5 +1,8 @@
 # Vela
 
+[![CI](https://github.com/natori-hrj/vela-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/natori-hrj/vela-mcp/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
+
 **Governed, agent-agnostic data exploration over [MCP Apps](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/).**
 Ask a question in natural language through your company's approved agent — Vela runs a *safe, permission-scoped* query and returns an **interactive chart right inside the chat**.
 
