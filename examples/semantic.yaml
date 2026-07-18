@@ -1,0 +1,43 @@
+# Vela semantic layer — the ONE file an admin writes.
+#
+# It defines what business users are allowed to ask for. The agent can only
+# reference the metrics/dimensions named here; it can never write raw SQL.
+# This is the boundary that makes exploration safe and trustworthy.
+
+sources:
+  - name: sample
+    adapter: duckdb
+    # For duckdb, `database` is optional (defaults to in-memory).
+    # CSV/Parquet files are loaded via a model's `sql` below.
+
+models:
+  - name: orders
+    source: sample
+    # A model can point at a table, or (for files) an inline read expression.
+    sql: "SELECT * FROM read_csv_auto('examples/data/orders.csv')"
+
+    dimensions:
+      - { name: region, column: region, type: string }
+      - { name: category, column: category, type: string }
+      - { name: ordered, column: ordered_at, type: time }
+      # PII: allowed as a dimension only for roles that pass the mask policy below.
+      - { name: customer, column: customer_email, type: string }
+
+    measures:
+      - { name: revenue, sql: "sum(amount)", type: number }
+      - { name: order_count, sql: "count(*)", type: number }
+      - { name: avg_order_value, sql: "avg(amount)", type: number }
+
+    access:
+      # Columns hashed unless the caller's role is listed in `unmask`.
+      pii_mask:
+        - column: customer_email
+          unmask: [admin]
+      # Row-level security: filters injected based on the caller's role.
+      # The caller's role comes from the authenticated session (env VELA_ROLE
+      # for local/stdio), NEVER from a tool argument the model could forge.
+      row_filters:
+        - role: sales_west
+          where: "region = 'WEST'"
+        - role: sales_east
+          where: "region = 'EAST'"

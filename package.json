@@ -1,0 +1,48 @@
+{
+  "name": "vela-mcp",
+  "version": "0.1.0",
+  "description": "Governed, agent-agnostic data exploration over MCP Apps — ask in natural language, get a safe query and an interactive chart back in chat.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "vela-mcp": "./src/server.ts"
+  },
+  "files": [
+    "src",
+    "examples",
+    "dist"
+  ],
+  "scripts": {
+    "build:ui": "node scripts/build-ui.mjs",
+    "start": "npm run build:ui && tsx src/server.ts",
+    "dev": "tsx watch src/server.ts",
+    "smoke": "npm run build:ui && tsx scripts/smoke.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-apps",
+    "model-context-protocol",
+    "data-exploration",
+    "charts",
+    "semantic-layer",
+    "duckdb",
+    "postgres",
+    "ai-agents"
+  ],
+  "dependencies": {
+    "@duckdb/node-api": "^1.5.4-r.1",
+    "@modelcontextprotocol/ext-apps": "^1.7.4",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "pg": "^8.22.0",
+    "yaml": "^2.9.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "@types/pg": "^8.20.0",
+    "esbuild": "^0.28.1",
+    "tsx": "^4.23.1",
+    "typescript": "^7.0.2"
+  }
+}
