@@ -66,6 +66,8 @@ Add Vela as an MCP server (Claude Desktop / Claude Code shown; any MCP host is s
 
 Then ask: *"What was revenue by region last month?"* — the agent calls `list_metrics`, then `explore`, and a chart appears in the conversation.
 
+> **Just trying it out?** Omit `VELA_SEMANTIC` and `VELA_ROLE` to run against the bundled sample data as `viewer` — no database or config needed. The server anchors to its own install directory, so it works no matter which directory the host launches it from.
+
 ## The semantic layer (the one file an admin writes)
 
 ```yaml
