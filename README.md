@@ -78,6 +78,22 @@ Then ask: *"What was revenue by region last month?"* — the agent calls `list_m
 
 > **Just trying it out?** Omit `VELA_SEMANTIC` and `VELA_ROLE` to run against the bundled sample data as `viewer` — no database or config needed. The server anchors to its own install directory, so it works no matter which directory the host launches it from.
 
+### Two transports: local (stdio) and remote/browser (HTTP)
+
+The config above uses **stdio** — local hosts (Claude Desktop, VS Code, Goose, Codex, Cursor) spawn Vela as a subprocess. Browser and hosted clients (claude.ai custom connectors, ChatGPT) can't launch a local process; they connect to a URL. Run Vela over **Streamable HTTP** for those:
+
+```bash
+npm run start:http          # listens on :3000/mcp  (set VELA_HTTP_PORT to change)
+```
+
+For a quick browser test, expose it with a tunnel and register the public URL (`https://<host>/mcp`) as a custom connector in your client's settings:
+
+```bash
+npx cloudflared tunnel --url http://localhost:3000   # or: ngrok http 3000
+```
+
+> ⚠️ The HTTP endpoint has no built-in auth. For anything beyond local testing, put it behind an authenticating proxy and derive the role from the authenticated identity — never trust a client-supplied role.
+
 ## The semantic layer (the one file an admin writes)
 
 ```yaml
@@ -149,7 +165,9 @@ src/
   audit/      append-only JSONL trail
   ui/         render.ts (pure SVG renderer) + chart.ts (MCP App wiring)
   engine.ts   the governed core (no MCP dependency — unit-testable)
-  server.ts   MCP stdio server
+  runtime.ts  shared setup + MCP server factory (tools/resources)
+  server.ts   stdio entrypoint (local hosts)
+  http.ts     Streamable HTTP entrypoint (remote / browser hosts)
 ```
 
 The **engine is independent of MCP**, so all the safety logic is exercised directly by `scripts/smoke.ts`. `scripts/mcp-check.ts` drives the real server as an MCP client.
