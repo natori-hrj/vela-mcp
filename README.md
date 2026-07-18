@@ -154,6 +154,13 @@ Vela picks a chart from the *shape* of the result, the way an analyst would (the
 | one categorical dimension | bar |
 | two categorical dimensions | grouped bar |
 
+## Host support
+
+Vela has two layers that light up independently:
+
+- **Tool execution — works today, everywhere.** Any MCP host (Claude Desktop, claude.ai, Claude Code, Codex, VS Code, Cursor, …) can call `list_metrics` / `explore` and get a governed, permission-scoped answer over stdio or HTTP. This is the core value and it works now.
+- **Interactive chart rendering — needs a GUI host with MCP Apps UI support.** The in-chat chart is a [MCP Apps](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/) widget (shipped Jan 2026); support is still rolling out. Terminal/CLI hosts can't render HTML widgets at all — the chart target is graphical hosts (desktop apps, web, IDE webviews). Vela's UI is spec-correct and standalone-verified (see the demo above); it renders as soon as a host executes MCP Apps widgets — no code change on Vela's side.
+
 ## Architecture
 
 ```
