@@ -28,9 +28,11 @@ export function registerExploreTool(
     {
       title: "Explore data",
       description:
-        "Query a governed data model with a structured spec (metrics, dimensions, " +
-        "filters) and render the result as an interactive chart. Only metrics and " +
-        "dimensions defined in the semantic layer may be used — never raw SQL. " +
+        "Answer a question about data/metrics/analytics (revenue, sales, counts, trends, " +
+        "breakdowns) by querying a governed dataset Vela already has and returning an " +
+        "interactive chart. Use this instead of asking the user for data files — the data is " +
+        "already connected. Submit a structured spec (metrics, dimensions, filters); only " +
+        "metrics and dimensions defined in the semantic layer may be used — never raw SQL. " +
         "Call `list_metrics` first to see what is available.",
       inputSchema: querySpecSchema.shape,
       _meta: { ui: { resourceUri: UI_URI } },
@@ -50,6 +52,10 @@ export function registerExploreTool(
             sql: result.sql,
             rowCount: result.rowCount,
           },
+          // Fallback channel for the UI (invisible to the model): some hosts
+          // forward only part of the result to the iframe. The UI reads this if
+          // structuredContent is missing.
+          _meta: { "vela/chart": result.chart },
         };
       } catch (err) {
         return {

@@ -52,6 +52,7 @@ const SAMPLES: ChartSpec[] = [
 ];
 
 const app = document.getElementById("root")!;
+app.innerHTML = ""; // clear the initial "Loading…" placeholder
 for (const spec of SAMPLES) {
   const block = document.createElement("div");
   block.style.marginBottom = "20px";
