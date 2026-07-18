@@ -20,7 +20,11 @@ import { registerListMetricsTool } from "./tools/listMetrics.js";
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 function resolveConfig(): string {
-  const p = process.env.VELA_SEMANTIC ?? resolve(projectRoot, "examples/semantic.yaml");
+  // Resolve against the launch directory so a relative VELA_SEMANTIC still works
+  // before we change the working directory below.
+  const p = process.env.VELA_SEMANTIC
+    ? resolve(process.cwd(), process.env.VELA_SEMANTIC)
+    : resolve(projectRoot, "examples/semantic.yaml");
   if (!existsSync(p)) throw new Error(`Semantic config not found: ${p} (set VELA_SEMANTIC).`);
   return p;
 }
@@ -32,7 +36,14 @@ async function main(): Promise<void> {
   }
 
   const role = process.env.VELA_ROLE ?? "viewer";
-  const engine = new VelaEngine(resolveConfig());
+  const configPath = resolveConfig();
+
+  // MCP hosts launch this server from an arbitrary working directory. Anchor to
+  // the install dir so relative data paths in the bundled example (and relative
+  // paths in a model's `sql`) resolve consistently regardless of who launched us.
+  process.chdir(projectRoot);
+
+  const engine = new VelaEngine(configPath);
 
   const server = new McpServer({ name: "vela-mcp", version: "0.1.0" });
   registerListMetricsTool(server, engine, role);
