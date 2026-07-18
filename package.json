@@ -15,10 +15,12 @@
   "scripts": {
     "build:ui": "node scripts/build-ui.mjs",
     "start": "npm run build:ui && tsx src/server.ts",
+    "start:http": "npm run build:ui && tsx src/http.ts",
     "dev": "tsx watch src/server.ts",
     "smoke": "tsx scripts/smoke.ts",
     "test:mcp": "tsx scripts/mcp-check.ts",
-    "test": "npm run build:ui && npm run smoke && npm run test:mcp",
+    "test:http": "tsx scripts/http-check.ts",
+    "test": "npm run build:ui && npm run smoke && npm run test:mcp && npm run test:http",
     "typecheck": "tsc --noEmit",
     "ci": "npm run typecheck && npm run test"
   },
