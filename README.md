@@ -14,6 +14,16 @@ business user ──▶ company's agent ──▶ Vela MCP server ──▶ your
        ◀────────  interactive chart in chat  ◀────────
 ```
 
+## Demo
+
+![Vela chart UI — bar, line, and KPI charts](docs/demo.png)
+
+Charts are auto-selected from the shape of the query and rendered interactively (type switcher top-right). See them yourself with no host needed:
+
+```bash
+npm run build:ui && open dist/ui/preview.html
+```
+
 ## Why
 
 Text-to-SQL demos are easy. What stops them reaching production is everything *around* the query: who is allowed to see which rows, what "revenue" actually means, keeping PII out of the model, and proving what ran. Vela puts that governance in the server and hands business users a chat box.
