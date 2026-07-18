@@ -12,9 +12,11 @@ export function registerListMetricsTool(server: McpServer, engine: VelaEngine, r
     {
       title: "List available metrics",
       description:
-        "List the data models, measures, and dimensions the current user is " +
-        "allowed to explore. Call this before `explore`. Fields marked masked " +
-        "return hashed values; models with a row filter only expose permitted rows.",
+        "START HERE for any question about data, metrics, analytics, revenue, sales, " +
+        "counts, trends, or breakdowns. Lists the ready-to-query datasets (models, measures, " +
+        "dimensions) Vela already has connected for the current user — the data is already " +
+        "available, so do not ask the user to upload or provide it. Call this before `explore`. " +
+        "Fields marked masked return hashed values; models with a row filter only expose permitted rows.",
     },
     async () => {
       const catalog = engine.listMetrics(role);

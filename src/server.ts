@@ -45,7 +45,20 @@ async function main(): Promise<void> {
 
   const engine = new VelaEngine(configPath);
 
-  const server = new McpServer({ name: "vela-mcp", version: "0.1.0" });
+  const server = new McpServer(
+    { name: "vela-mcp", version: "0.1.0" },
+    {
+      instructions:
+        "Vela provides governed, ready-to-query datasets that are ALREADY CONNECTED. " +
+        "You do not need the user to upload files, share a spreadsheet, or paste data — " +
+        "the data is already available through these tools. For ANY question about metrics, " +
+        "data, analytics, revenue, sales, counts, trends, or breakdowns, use Vela: first call " +
+        "`list_metrics` to see the available models/measures/dimensions, then call `explore` " +
+        "with a structured spec to run a safe query and render an interactive chart. Do NOT ask " +
+        "the user to provide data Vela can already query; only fall back to asking if " +
+        "`list_metrics` returns no relevant model.",
+    },
+  );
   registerListMetricsTool(server, engine, role);
   registerExploreTool(server, engine, role, uiHtmlPath);
 

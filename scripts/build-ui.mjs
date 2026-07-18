@@ -15,14 +15,17 @@ async function bundleInto(entry, outName) {
   const result = await build({
     entryPoints: [resolve(rootDir, entry)],
     bundle: true,
-    format: "esm",
+    // Classic IIFE (not an ES module): MCP Apps hosts load the UI into a
+    // sandboxed `srcdoc` iframe with a null origin, where `<script type="module">`
+    // often refuses to execute. A classic script runs reliably there.
+    format: "iife",
     platform: "browser",
     target: "es2020",
     minify: true,
     write: false,
   });
   const js = result.outputFiles[0].text;
-  const html = template.replace("<!--APP_SCRIPT-->", `<script type="module">\n${js}\n</script>`);
+  const html = template.replace("<!--APP_SCRIPT-->", `<script>\n${js}\n</script>`);
   const outPath = resolve(rootDir, "dist/ui", outName);
   mkdirSync(dirname(outPath), { recursive: true });
   writeFileSync(outPath, html);
